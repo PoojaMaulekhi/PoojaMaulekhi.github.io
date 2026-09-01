@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pooja Maulekhi | MERN Stack Developer</title>
+<meta name="description" content="Pooja Maulekhi — junior MERN stack developer. MongoDB, Express.js, React and Node.js projects, skills and hackathon achievements." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#home" class="brand">
+      <span class="brand__mark">&lt;/&gt;</span>
+      <span class="brand__text">Pooja<b>Maulekhi</b></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#home" class="nav__link is-active">Home</a>
+      <a href="#about" class="nav__link">About</a>
+      <a href="#skills" class="nav__link">Skills</a>
+      <a href="#projects" class="nav__link">Projects</a>
+      <a href="#achievements" class="nav__link">Achievements</a>
+      <a href="#education" class="nav__link">Education</a>
+      <a href="#contact" class="nav__link">Contact</a>
+      <span class="badge badge--work nav__badge"><i class="dot"></i>Open to Work</span>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav__progress" id="scrollBar"></div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero__glow"></div>
+  <div class="container hero__inner">
+
+    <div class="hero__copy reveal">
+      <span class="badge badge--work"><i class="dot"></i>Open to Work</span>
+      <h1 class="hero__title">
+        Hi, I'm <span class="grad">Pooja Maulekhi</span>
+      </h1>
+      <h2 class="hero__role">
+        <span class="mono">&gt;</span> <span id="typed"></span><span class="caret">|</span>
+      </h2>
+      <p class="hero__text">
+        Computer Science engineering student and <b>MERN Stack Developer</b> who builds
+        full-stack web applications with <b>MongoDB</b>, <b>Express.js</b>, <b>React</b>
+        and <b>Node.js</b> — sharpened through hackathons and real, shipped projects.
+      </p>
+
+      <div class="hero__btns">
+        <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn btn--primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          View Resume
+        </a>
+        <a href="assets/resume.pdf" download="Pooja-Maulekhi-Resume.pdf" class="btn btn--ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download CV
+        </a>
+        <a href="#contact" class="btn btn--outline">Hire Me</a>
+      </div>
+
+      <div class="hero__social">
+        <a href="https://github.com/PoojaMaulekhi" target="_blank" rel="noopener" class="soc" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C18.4 4.4 19.4 4.7 19.4 4.7c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/pooja-maulekhi-3180b6314" target="_blank" rel="noopener" class="soc" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1a3.7 3.7 0 0 1 3.3-1.8c3.6 0 4.2 2.3 4.2 5.4v6.2zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-.9-.8-1.7-1.8-1.7z"/></svg>
+        </a>
+        <a href="mailto:poojamaulekhi7@gmail.com" class="soc" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal">
+      <div class="avatar">
+        <div class="avatar__ring"></div>
+        <img src="assets/img/profile.jpg" alt="Pooja Maulekhi" id="profilePic" />
+        <div class="avatar__fallback" id="picFallback">PM</div>
+      </div>
+      <span class="chip chip--1">⚛️ React</span>
+      <span class="chip chip--2">🟢 Node.js</span>
+      <span class="chip chip--3">🍃 MongoDB</span>
+      <span class="chip chip--4">🚀 Express</span>
+    </div>
+
+  </div>
+
+  <a href="#now" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ================= CURRENTLY ================= -->
+<section class="section now-sec" id="now">
+  <div class="container">
+    <div class="now reveal">
+
+      <div class="now__copy">
+        <span class="eyebrow">Currently</span>
+        <h2 class="now__title">
+          I'm a <span class="grad">Junior Software Developer</span>
+          working in <span class="grad">Chandigarh, India</span>
+        </h2>
+        <p class="now__text">
+          I build and maintain full-stack web applications with the MERN stack — React
+          interfaces on the front end, Express and MongoDB powering them behind the
+          scenes. Based in Chandigarh, and always happy to talk about new opportunities,
+          on-site or remote.
+        </p>
+        <div class="now__btns">
+          <a href="#projects" class="btn btn--primary">See My Work</a>
+          <a href="#contact" class="btn btn--outline">Let's Talk</a>
+        </div>
+      </div>
+
+      <div class="now__facts">
+        <div class="now__fact">
+          <span>💼</span>
+          <div><h4>Role</h4><p>Junior Software Developer</p></div>
+        </div>
+        <div class="now__fact">
+          <span>📍</span>
+          <div><h4>Based in</h4><p>Chandigarh, India</p></div>
+        </div>
+        <div class="now__fact">
+          <span>🧰</span>
+          <div><h4>Daily Stack</h4><p>MongoDB · Express · React · Node</p></div>
+        </div>
+        <div class="now__fact">
+          <span>🟢</span>
+          <div><h4>Status</h4><p>Open to new opportunities</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Get to know me</span>
+      <h2 class="sec-title">About <span class="grad">Me</span></h2>
+      <p class="sec-sub">A quick look at who I am and what I build.</p>
+    </div>
+
+    <div class="about">
+      <div class="about__text reveal">
+        <h3>MERN Stack Developer &amp; CSE Student</h3>
+        <p>
+          I'm a Computer Science and Engineering student at <b>Noida Institute of
+          Engineering and Technology</b>, focused on building enterprise-style web
+          applications with the <b>MERN stack</b>. I enjoy owning a feature end to end —
+          designing the React interface, writing the Express API, and modelling the
+          data in MongoDB.
+        </p>
+        <p>
+          Most of my hands-on experience comes from <b>hackathons</b>, where I've built
+          an AI-powered recipe generator and a sustainability tracker under tight
+          deadlines. I'm an active member of my college coding club and a finalist at
+          the EBUILLENCE ideathon.
+        </p>
+        <p>
+          I'm currently looking for a <b>junior developer role or internship</b> where I
+          can keep learning and ship real products with a strong team.
+        </p>
+
+        <ul class="about__list">
+          <li><span>🎓</span> B.Tech, Computer Science &amp; Engineering — <i>NIET</i></li>
+          <li><span>📍</span> Chandigarh, India</li>
+          <li><span>💬</span> Hindi (native), English (fluent), German (basic)</li>
+          <li><span>✅</span> Available for internships &amp; full-time roles</li>
+        </ul>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b class="count" data-to="2">0</b><span>+ Full-Stack Projects</span></div>
+        <div class="stat"><b class="count" data-to="2">0</b><span>Hackathons Joined</span></div>
+        <div class="stat"><b class="count" data-to="1">0</b><span>Ideathon Finalist</span></div>
+        <div class="stat"><b class="count" data-to="3">0</b><span>Languages Spoken</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="section section--alt" id="skills">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What I work with</span>
+      <h2 class="sec-title">Skills &amp; <span class="grad">Technologies</span></h2>
+      <p class="sec-sub">The tools I reach for when building products.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card skill reveal">
+        <div class="skill__ico">🏗️</div>
+        <h3>Enterprise Web Development</h3>
+        <div class="tags">
+          <span>MongoDB</span><span>Express.js</span><span>React.js</span>
+          <span>Node.js</span><span>MERN Stack</span><span>REST APIs</span>
+        </div>
+      </article>
+
+      <article class="card skill reveal">
+        <div class="skill__ico">⚛️</div>
+        <h3>Web Client Development</h3>
+        <div class="tags">
+          <span>React.js</span><span>Tailwind CSS</span><span>Material UI</span>
+          <span>HTML5</span><span>CSS3</span><span>Responsive Design</span>
+        </div>
+      </article>
+
+      <article class="card skill reveal">
+        <div class="skill__ico">🗄️</div>
+        <h3>Data Engineering</h3>
+        <div class="tags">
+          <span>MongoDB Aggregation</span><span>SQL</span><span>NoSQL</span>
+          <span>Mongoose</span><span>Data Modelling</span>
+        </div>
+      </article>
+
+      <article class="card skill reveal">
+        <div class="skill__ico">🔀</div>
+        <h3>Version Control &amp; CI/CD</h3>
+        <div class="tags">
+          <span>Git</span><span>GitHub</span><span>GitHub Actions</span><span>VS Code</span>
+        </div>
+      </article>
+
+      <article class="card skill reveal">
+        <div class="skill__ico">🤖</div>
+        <h3>AI &amp; Integrations</h3>
+        <div class="tags">
+          <span>GenAI APIs</span><span>Python (models)</span>
+          <span>Conversational UI</span><span>Chart Libraries</span>
+        </div>
+      </article>
+
+      <article class="card skill reveal">
+        <div class="skill__ico">🌐</div>
+        <h3>Languages</h3>
+        <div class="tags">
+          <span>Hindi — Native</span><span>English — Fluent</span><span>German — Entry level</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="bars reveal">
+      <div class="bar"><div class="bar__top"><span>React.js</span><span>85%</span></div><div class="bar__track"><i style="--w:85%"></i></div></div>
+      <div class="bar"><div class="bar__top"><span>Node.js &amp; Express</span><span>80%</span></div><div class="bar__track"><i style="--w:80%"></i></div></div>
+      <div class="bar"><div class="bar__top"><span>MongoDB</span><span>78%</span></div><div class="bar__track"><i style="--w:78%"></i></div></div>
+      <div class="bar"><div class="bar__top"><span>Tailwind CSS &amp; Material UI</span><span>82%</span></div><div class="bar__track"><i style="--w:82%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">My work</span>
+      <h2 class="sec-title">Featured <span class="grad">Projects</span></h2>
+      <p class="sec-sub">Full-stack applications I designed and built.</p>
+    </div>
+
+    <div class="grid grid--3" id="projectGrid">
+
+      <article class="card project reveal" data-cat="mern">
+        <div class="project__top"><span class="project__ico">🍛</span><span class="project__num">01</span></div>
+        <span class="project__tag">Hackathon Project</span>
+        <h3>AI Rasoi — GPT Recipe with a Desi Twist</h3>
+        <p>
+          An AI-driven web app that generates personalised Indian recipes from the
+          ingredients a user already has. Built a conversational chat interface in React,
+          a Node.js backend, and wired in a Python model for recipe generation — the
+          conversational flow was the key to keeping users engaged.
+        </p>
+        <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>GenAI</span><span>Python</span></div>
+        <div class="project__links">
+          <a href="https://github.com/PoojaMaulekhi" target="_blank" rel="noopener">View Code →</a>
+        </div>
+      </article>
+
+      <article class="card project reveal" data-cat="mern">
+        <div class="project__top"><span class="project__ico">🌊</span><span class="project__num">02</span></div>
+        <span class="project__tag">Hackathon Project</span>
+        <h3>Ocean Guardian — Sustainable Waste Tracker</h3>
+        <p>
+          A MERN platform where users log ocean waste they collect. Added charts to
+          visualise cleanup impact over time and gamified tracking — streaks and
+          leaderboards — to keep volunteers coming back and turn one-off cleanups into
+          a habit.
+        </p>
+        <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Charts</span></div>
+        <div class="project__links">
+          <a href="https://github.com/PoojaMaulekhi" target="_blank" rel="noopener">View Code →</a>
+        </div>
+      </article>
+
+      <article class="card project project--more reveal">
+        <div class="project__top"><span class="project__ico">🚀</span><span class="project__num">03</span></div>
+        <h3>More on the way</h3>
+        <p>
+          I'm always building. Follow along on GitHub for my latest MERN experiments,
+          practice projects and hackathon code.
+        </p>
+        <div class="project__links">
+          <a href="https://github.com/PoojaMaulekhi" target="_blank" rel="noopener">Visit my GitHub →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+<section class="section section--alt" id="achievements">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Recognition</span>
+      <h2 class="sec-title">Achieve<span class="grad">ments</span></h2>
+      <p class="sec-sub">Competitions and events I've taken part in.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card cert reveal">
+        <span class="cert__ico">🏆</span>
+        <div>
+          <h3>Finalist — EBUILLENCE Ideathon</h3>
+          <p>College Techfest · Selected as a finalist in a college-level ideathon, building confidence, creativity and public-speaking skills.</p>
+        </div>
+      </article>
+
+      <article class="card cert reveal">
+        <span class="cert__ico">⚡</span>
+        <div>
+          <h3>Participant — HACKOCLOCK</h3>
+          <p>Organised by GDG · Selected among the top teams; sharpened MERN stack skills while building a scalable solution under time pressure.</p>
+        </div>
+      </article>
+
+      <article class="card cert reveal">
+        <span class="cert__ico">👩‍💻</span>
+        <div>
+          <h3>College Coding Club</h3>
+          <p>NIET · Active participant in coding club events and hackathons alongside my Computer Science coursework.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">My journey</span>
+      <h2 class="sec-title">Experience &amp; <span class="grad">Education</span></h2>
+      <p class="sec-sub">Where I've studied and what I've worked on.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl reveal">
+        <div class="tl__dot"></div>
+        <span class="tl__date">Hackathon</span>
+        <h3>Full Stack Developer — AI Rasoi</h3>
+        <p class="tl__where">MERN Stack · GenAI</p>
+        <p>Built an AI recipe generator end to end: React chat interface, Node.js backend and a Python model for personalised Indian recipe generation.</p>
+      </div>
+
+      <div class="tl reveal">
+        <div class="tl__dot"></div>
+        <span class="tl__date">Hackathon</span>
+        <h3>Full Stack Developer — Ocean Guardian</h3>
+        <p class="tl__where">MERN Stack</p>
+        <p>Developed a waste-tracking platform with data visualisation and gamified progress tracking to encourage ocean cleanup efforts.</p>
+      </div>
+
+      <div class="tl reveal">
+        <div class="tl__dot"></div>
+        <span class="tl__date">Bachelor's Degree</span>
+        <h3>B.Tech, Computer Science &amp; Engineering</h3>
+        <p class="tl__where">Noida Institute of Engineering and Technology</p>
+        <p>Coursework in Data Structures, Operating Systems and Web Development. Active participant in college coding club events and hackathons.</p>
+      </div>
+
+      <div class="tl reveal">
+        <div class="tl__dot"></div>
+        <span class="tl__date">Class 12</span>
+        <h3>Higher Secondary Education</h3>
+        <p class="tl__where">SGNP Ramnagar</p>
+        <p>Completed Class 12 with a focus on English and PCM — Physics, Chemistry and Mathematics.</p>
+      </div>
+
+      <div class="tl reveal">
+        <div class="tl__dot"></div>
+        <span class="tl__date">Class 10</span>
+        <h3>Secondary School Education</h3>
+        <p class="tl__where">Jawahar Navodaya Vidyalaya, Almora</p>
+        <p>Passed with strong performance in Science and Mathematics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section section--alt" id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Say hello</span>
+      <h2 class="sec-title">Get In <span class="grad">Touch</span></h2>
+      <p class="sec-sub">Open to junior developer roles, internships and freelance work.</p>
+    </div>
+
+    <div class="contact">
+      <div class="contact__info reveal">
+        <a href="mailto:poojamaulekhi7@gmail.com" class="card info">
+          <span class="info__ico">📧</span>
+          <div><h4>Email</h4><p>poojamaulekhi7@gmail.com</p></div>
+        </a>
+        <a href="tel:+919045364437" class="card info">
+          <span class="info__ico">📱</span>
+          <div><h4>Phone</h4><p>+91 90453 64437</p></div>
+        </a>
+        <a href="https://github.com/PoojaMaulekhi" target="_blank" rel="noopener" class="card info">
+          <span class="info__ico">💻</span>
+          <div><h4>GitHub</h4><p>github.com/PoojaMaulekhi</p></div>
+        </a>
+        <a href="https://linkedin.com/in/pooja-maulekhi-3180b6314" target="_blank" rel="noopener" class="card info">
+          <span class="info__ico">🔗</span>
+          <div><h4>LinkedIn</h4><p>pooja-maulekhi</p></div>
+        </a>
+        <div class="card info">
+          <span class="info__ico">📍</span>
+          <div><h4>Location</h4><p>Chandigarh, India</p></div>
+        </div>
+      </div>
+
+      <form class="card contact__form reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+        </div>
+        <div class="field">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Job opportunity" required />
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about the role or project..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">
+          Send Message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+        </button>
+        <p class="form__note" id="formNote"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#home" class="brand">
+      <span class="brand__mark">&lt;/&gt;</span>
+      <span class="brand__text">Pooja<b>Maulekhi</b></span>
+    </a>
+    <nav class="footer__links">
+      <a href="#about">About</a><a href="#skills">Skills</a>
+      <a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="footer__copy">© <span id="year"></span> Pooja Maulekhi. Built with care ❤️</p>
+  </div>
+</footer>
+
+<a href="#home" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
