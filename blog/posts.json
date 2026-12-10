@@ -1,5 +1,19 @@
 [
   {
+    "title": "The Small Pull Request Habit That Builds Big Career Trust",
+    "summary": "Small pull requests are more than a review convenience: they help developers communicate, manage risk, and build trust. Learn how to slice a MERN feature into changes your team can understand and ship.",
+    "date": "2026-12-10",
+    "tags": [
+      "career growth",
+      "pull requests",
+      "teamwork",
+      "MERN",
+      "junior developers"
+    ],
+    "url": "/blog/posts/2026-12-10-small-pull-requests-build-career-trust.html",
+    "image": ""
+  },
+  {
     "title": "Keep a Debugging Journal: Turn Everyday Bugs Into Career Growth",
     "summary": "A lightweight debugging journal can help you solve problems more deliberately, communicate your work, and recognize your growth. Here is a practical way to start using one with a MERN stack example.",
     "date": "2026-12-09",
