@@ -1,5 +1,18 @@
 [
   {
+    "title": "The One-Page Design Note: A Junior Developer’s Shortcut to Better Decisions",
+    "summary": "A short design note can help you think through a feature, ask for useful feedback, and grow your influence without pretending to have every answer. Here’s a practical way to write one before you start coding.",
+    "date": "2026-12-11",
+    "tags": [
+      "career growth",
+      "communication",
+      "MERN",
+      "software design"
+    ],
+    "url": "/blog/posts/2026-12-11-one-page-design-note-junior-developer.html",
+    "image": ""
+  },
+  {
     "title": "The Small Pull Request Habit That Builds Big Career Trust",
     "summary": "Small pull requests are more than a review convenience: they help developers communicate, manage risk, and build trust. Learn how to slice a MERN feature into changes your team can understand and ship.",
     "date": "2026-12-10",
