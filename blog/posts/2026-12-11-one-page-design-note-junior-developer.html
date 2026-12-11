@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The One-Page Design Note: A Junior Developer’s Shortcut to Better Decisions | Pooja Maulekhi Blog</title>
+<meta name="description" content="A short design note can help you think through a feature, ask for useful feedback, and grow your influence without pretending to have every answer. Here’s a practical way to write one before you start coding.">
+<meta property="og:title" content="The One-Page Design Note: A Junior Developer’s Shortcut to Better Decisions">
+<meta property="og:description" content="A short design note can help you think through a feature, ask for useful feedback, and grow your influence without pretending to have every answer. Here’s a practical way to write one before you start coding.">
+
+<style>body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.75}a{color:#38bdf8}.wrap{max-width:780px;margin:0 auto;padding:32px 20px 80px}nav a{text-decoration:none;margin-right:18px;color:#94a3b8}nav a:hover{color:#38bdf8}h1{font-size:2.2rem;line-height:1.25;margin:28px 0 8px;color:#f8fafc}h2{margin-top:2.2rem;color:#f1f5f9}h3{color:#f1f5f9}.meta{color:#94a3b8;font-size:.95rem}.cover{width:100%;border-radius:14px;margin:24px 0}.tag{display:inline-block;background:#1e293b;color:#7dd3fc;border-radius:999px;padding:2px 12px;margin:4px 6px 0 0;font-size:.8rem}pre{background:#1e293b;padding:16px;border-radius:10px;overflow:auto}code{background:#1e293b;padding:2px 6px;border-radius:6px}blockquote{border-left:4px solid #38bdf8;margin:0;padding:4px 16px;color:#cbd5e1}</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/">Home</a><a href="/blog/">All posts</a></nav>
+<article>
+<h1>The One-Page Design Note: A Junior Developer’s Shortcut to Better Decisions</h1>
+<div class="meta">11 December 2026 &middot; Pooja Maulekhi</div>
+<div><span class="tag">career growth</span><span class="tag">communication</span><span class="tag">MERN</span><span class="tag">software design</span></div>
+
+<p>Imagine you have been asked to add a status filter to a job-tracking app. You could open your editor immediately, add a dropdown, and wire it to an API. That might work. But a few questions could change your implementation: Should the filter survive a page refresh? Can users see only their own applications? What happens when there are hundreds of records?</p>
+<p>You do not need a formal architecture document to answer questions like these. Often, a one-page design note is enough: a short description of the problem, your proposed approach, the trade-offs, and the feedback you need.</p>
+<p>Writing one is not about looking senior. It is about making your thinking visible early, when a small conversation can still save a lot of rework.</p>
+<h2>Why a small note can have a big effect</h2>
+<p>Early in your career, it is easy to believe that good developers are the ones who start coding fastest. In practice, useful engineering also involves choosing what to build, spotting uncertainty, and helping other people understand a decision.</p>
+<p>A design note gives those skills a place to develop. It helps you separate what you know from what you are assuming. It also gives teammates something concrete to respond to, rather than asking them to react to an idea that exists only in your head.</p>
+<p>For your career, that matters because your contribution becomes easier to understand. A teammate can see not just that you implemented a feature, but how you considered user needs, constraints, and alternatives. For you personally, the note creates a calmer starting point: you do not have to solve everything at once.</p>
+<h2>Choose the right-sized problem</h2>
+<p>Not every task needs a proposal. Changing a typo or updating a dependency with an established procedure probably does not justify one. A note is most useful when a task has multiple reasonable approaches, touches shared behavior, or contains a decision that would be expensive to reverse.</p>
+<p>Good candidates include adding pagination, changing an API response, introducing a background job, or deciding where a new piece of state should live. For a junior developer, even a feature that feels small can be worth a brief note if its requirements are unclear.</p>
+<p>Keep the investment proportional. Spend ten or fifteen minutes on a modest feature, not half a day polishing a document nobody needs. If your team already has a planning template, use that instead.</p>
+<h2>A practical template you can reuse</h2>
+<p>Start with five sections. One or two sentences in each may be enough.</p>
+<ol>
+<li><strong>Problem:</strong> Who needs what, and why?</li>
+<li><strong>Scope:</strong> What will this change include, and what will it deliberately leave out?</li>
+<li><strong>Approach:</strong> What do you propose changing, from the user interface to the data layer?</li>
+<li><strong>Trade-offs and risks:</strong> What alternative did you consider, and what could go wrong?</li>
+<li><strong>Questions:</strong> Which decisions or assumptions need input before you proceed?</li>
+</ol>
+<p>Use plain language. A design note is successful when it helps someone make a decision, not when it contains impressive terminology. If a detail is unknown, write “unknown” rather than inventing an answer.</p>
+<h2>Example: filtering applications in a MERN app</h2>
+<p>Suppose your portfolio project lets users track job applications. They can already create and view entries, but the list is getting hard to navigate. Here is what a useful first draft might look like:</p>
+<blockquote>
+<p><strong>Problem:</strong> Users need to quickly find applications at a particular stage, such as applied, interviewing, or offered.</p>
+<p><strong>Scope:</strong> Add a single status filter to the applications page. Free-text search and filtering by multiple statuses are out of scope for this change.</p>
+<p><strong>Approach:</strong> Add a dropdown in React and store its selected value in the page URL so users can refresh or share a link to their own filtered view. The Express endpoint will accept an optional status parameter, validate it against supported values, and query MongoDB for matching applications belonging to the authenticated user. The URL does not grant access to another user’s data.</p>
+<p><strong>Trade-offs and risks:</strong> Filtering on the server avoids fetching every application just to discard most of them in the browser. It adds an API change and a request when the filter changes. We should check whether an index for the user and status fields is appropriate for the expected query and data size.</p>
+<p><strong>Questions:</strong> Should the default show all statuses? Are the status values already agreed upon? Should changing the filter reset the current page if pagination exists?</p>
+</blockquote>
+<p>This is not a complete specification. It is enough to reveal important decisions before implementation: the URL behavior, authorization boundary, API validation, and interaction with pagination. If a reviewer says the app does not yet have pagination, you can remove that concern from the current scope rather than building for an imagined requirement.</p>
+<h3>Turn the note into a test plan</h3>
+<p>Before coding, add a few observable outcomes. For this example, you might check that selecting a status shows matching records, an invalid status is handled predictably, and a signed-in user cannot retrieve another user’s applications by changing request parameters.</p>
+<p>These checks do not replace your team’s testing standards, but they connect the design to behavior. They also give you a starting point for automated API tests and a quick manual check of the interface.</p>
+<h2>Ask for feedback people can actually give</h2>
+<p>“Thoughts?” is easy to ignore because it asks the reader to decide what kind of feedback you want. Instead, share the note with a focused question and enough context to answer it:</p>
+<blockquote><p>“I’m planning to put the selected status in the URL and filter on the server. Does that fit our existing API conventions? I’m especially unsure how we want to handle invalid status values.”</p></blockquote>
+<p>If timing matters, say when you hope to start and agree on a reasonable review window. For a low-risk task, you might tell a teammate you will proceed with the proposed default unless they see a concern. For a security-sensitive or hard-to-reverse change, wait for the appropriate review rather than treating silence as approval.</p>
+<p>When feedback arrives, resist the urge to defend every sentence. Ask what problem the suggestion solves. If you disagree, explain the trade-off you see and stay open to context you may not have. You can be thoughtful and still change your mind.</p>
+<h2>Make it a learning habit, not extra bureaucracy</h2>
+<p>Try this on one suitable task this week. Write the note before opening the implementation files, share it in the place your team already uses, and revise it after the conversation. Then build the feature.</p>
+<p>Once it ships, spend five minutes comparing your assumptions with what happened. Did a question reveal a hidden requirement? Did an anticipated risk turn out to be irrelevant? Save a sanitized version for your own learning, following your employer’s confidentiality rules.</p>
+<p>If you are working alone on a portfolio project, the exercise still helps. Review your note the next day as if another developer had written it. Better yet, ask a peer one specific question. Over time, those small decisions become useful stories for interviews: not just “I built a filter,” but “I considered where filtering belonged, checked the authorization boundary, and adjusted the scope after feedback.”</p>
+<p>You do not need perfect foresight to write a good note. You need the willingness to pause, make a reasonable proposal, and let other people help you improve it.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Use a one-page design note when a task has meaningful choices or unclear requirements.</li>
+<li>Describe the problem, scope, approach, trade-offs, and questions in plain language.</li>
+<li>Ask for specific feedback and match the review process to the risk.</li>
+<li>After shipping, revisit your assumptions and keep what you learned for the next task.</li>
+</ul>
+</article>
+<p style="margin-top:48px"><a href="/blog/">&larr; Back to all posts</a></p>
+</div>
+</body>
+</html>
