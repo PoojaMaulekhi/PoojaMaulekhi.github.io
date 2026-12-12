@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Guessing: A Junior Developer’s Guide to Estimating Work | Pooja Maulekhi Blog</title>
+<meta name="description" content="You don’t need years of experience to give more useful estimates. Learn a practical way to break down a task, communicate uncertainty, and improve your forecasts over time.">
+<meta property="og:title" content="Stop Guessing: A Junior Developer’s Guide to Estimating Work">
+<meta property="og:description" content="You don’t need years of experience to give more useful estimates. Learn a practical way to break down a task, communicate uncertainty, and improve your forecasts over time.">
+
+<style>body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.75}a{color:#38bdf8}.wrap{max-width:780px;margin:0 auto;padding:32px 20px 80px}nav a{text-decoration:none;margin-right:18px;color:#94a3b8}nav a:hover{color:#38bdf8}h1{font-size:2.2rem;line-height:1.25;margin:28px 0 8px;color:#f8fafc}h2{margin-top:2.2rem;color:#f1f5f9}h3{color:#f1f5f9}.meta{color:#94a3b8;font-size:.95rem}.cover{width:100%;border-radius:14px;margin:24px 0}.tag{display:inline-block;background:#1e293b;color:#7dd3fc;border-radius:999px;padding:2px 12px;margin:4px 6px 0 0;font-size:.8rem}pre{background:#1e293b;padding:16px;border-radius:10px;overflow:auto}code{background:#1e293b;padding:2px 6px;border-radius:6px}blockquote{border-left:4px solid #38bdf8;margin:0;padding:4px 16px;color:#cbd5e1}</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/">Home</a><a href="/blog/">All posts</a></nav>
+<article>
+<h1>Stop Guessing: A Junior Developer’s Guide to Estimating Work</h1>
+<div class="meta">12 December 2026 &middot; Pooja Maulekhi</div>
+<div><span class="tag">career growth</span><span class="tag">estimation</span><span class="tag">junior developers</span><span class="tag">MERN stack</span></div>
+
+<p>“How long will this take?” can feel like a trick question when you’re early in your development career. You may understand the feature in principle but have no idea what surprises are hiding in the codebase.</p>
+<p>Guessing a number to sound confident rarely helps. Neither does refusing to estimate until you know everything. A better approach is to make a small forecast based on what you know, name what you don’t, and update the forecast as you learn.</p>
+<p>Estimation is not a test of whether you can predict the future. It is a communication skill that helps your team make decisions—and helps you build a more realistic relationship with your own time.</p>
+<h2>Start with the outcome, not the code</h2>
+<p>Before estimating, make sure you understand what “done” means. A request such as “add profile editing” sounds straightforward until you ask what users can edit, how errors should appear, and whether existing accounts need special handling.</p>
+<p>Imagine you’re working on a MERN application. The task is to let signed-in users update their display name and bio. Before opening your editor, ask questions like:</p>
+<ul>
+<li>Which fields are editable, and what are their length limits?</li>
+<li>Should users see validation errors before submitting, after submitting, or both?</li>
+<li>Does the API already have an authenticated endpoint for updating a profile?</li>
+<li>What should happen if the save fails or the user’s session has expired?</li>
+<li>Does “done” include automated tests, accessibility checks, and deployment?</li>
+</ul>
+<p>You don’t need a meeting for every question. Some answers may already exist in the ticket, product documentation, or nearby code. For the rest, a short message to the relevant teammate can prevent hours of rework.</p>
+<h2>Break the work into visible pieces</h2>
+<p>Once the outcome is clear enough, list the work in chunks you can reason about. For the profile feature, your list might look like this:</p>
+<ol>
+<li>Inspect the existing profile page, authentication flow, and user schema.</li>
+<li>Add or update the Express route, including authorization and server-side validation.</li>
+<li>Update the React form, client-side validation, loading state, and error messages.</li>
+<li>Write and run relevant tests, including a check that one user cannot edit another user’s profile.</li>
+<li>Verify the feature locally and address review feedback.</li>
+</ol>
+<p>This is not a promise that every step will happen exactly as written. It is a way to expose work that disappears inside phrases like “just add a form.” In particular, testing, review, and integration deserve attention alongside implementation.</p>
+<h3>Separate active work from waiting</h3>
+<p>Two hours of coding does not always mean a task will be finished two hours from now. You may need an answer from product, a teammate’s review, or access to a test environment.</p>
+<p>Distinguish <strong>effort</strong>, the time you expect to spend actively working, from <strong>elapsed time</strong>, the calendar time until the work is likely to be ready. A feature might require roughly one working day of effort but take two or three calendar days to move through review and revisions. Your team’s process will determine the actual gap.</p>
+<h2>Use ranges and name the uncertainty</h2>
+<p>For each chunk, make a rough range rather than choosing a single precise number. Suppose your initial assessment looks like this:</p>
+<ul>
+<li>Investigate existing code: 1–2 hours.</li>
+<li>Backend changes: 2–4 hours.</li>
+<li>Frontend changes: 2–4 hours.</li>
+<li>Tests and local verification: 2–3 hours.</li>
+</ul>
+<p>That suggests approximately 7–13 hours of active work, before review and any unexpected scope changes. The range is not a statistical guarantee; it is a conversation starter based on current assumptions. If the team needs a calendar forecast, discuss availability, other commitments, and likely review time separately.</p>
+<p>Next, say what could move the estimate. Perhaps the existing route already handles authorization, or perhaps the team needs a new permission check. Those are materially different jobs.</p>
+<blockquote><p>“I expect around one to two working days of effort if the existing authentication middleware can be reused. I still need to check the update route and validation rules. After that, I can give a better forecast for review and delivery.”</p></blockquote>
+<p>That answer is more useful than “It’ll be done tomorrow” because it gives your team a number, an assumption, and a next update. It also makes clear that effort and delivery date are not the same thing.</p>
+<h2>Time-box the unknowns</h2>
+<p>Sometimes a range is so wide that it doesn’t help anyone plan. Instead of silently worrying, propose a short investigation, often called a <em>spike</em>.</p>
+<p>For example: “I’m unsure whether the current API lets users update only their own records. I’ll spend up to an hour tracing the route and middleware, then report what I find.”</p>
+<p>During that hour, inspect the relevant code, run an existing test, or try a minimal local experiment. Avoid turning the spike into an unbounded rewrite. At the end, share one of three outcomes:</p>
+<ul>
+<li><strong>Clear enough:</strong> You understand the approach and can update the estimate.</li>
+<li><strong>Still uncertain:</strong> You know which question remains and who can help answer it.</li>
+<li><strong>Scope changed:</strong> You found additional work, such as missing authorization, that needs a decision.</li>
+</ul>
+<p>Finding a problem early is not failure. It gives the team a chance to adjust scope or timing before a deadline becomes a surprise.</p>
+<h2>Give updates before someone has to ask</h2>
+<p>Estimates become less useful if they are never revised. Set a checkpoint when you make the forecast: after the investigation, at the end of the day, or when a dependency is resolved.</p>
+<p>A helpful update has three parts: what changed, what it means, and what you need. For example:</p>
+<blockquote><p>“The profile form is working locally. I found that the update route needs an authorization check, so I expect another half-day of effort for that and its tests. Could someone familiar with the auth middleware review my approach this afternoon?”</p></blockquote>
+<p>Notice that this is not an apology for being imperfect. It is information the team can act on. If a deadline is tight, the team might decide to reduce scope, pair on the tricky part, or move the release. Those decisions belong in a conversation, not in your head alone.</p>
+<h2>Calibrate without judging yourself</h2>
+<p>After a task is complete, compare your forecast with what happened. Keep the review lightweight: write down the original range, the actual effort if you can reasonably track it, and one reason for any meaningful difference.</p>
+<p>Maybe you forgot to account for test setup. Maybe review took longer because a teammate was away. Maybe a familiar component made the frontend faster than expected. Over a few tasks, patterns become more useful than any single result.</p>
+<p>Use those patterns to improve your next forecast, not to label yourself “bad at estimating.” New codebases, changing requirements, and interruptions make estimates difficult for everyone. Your goal is to become more transparent and better calibrated, not magically certain.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Clarify what “done” means before assigning a number.</li>
+<li>Break work into steps and distinguish active effort from calendar time.</li>
+<li>Share a range, the assumptions behind it, and when you’ll update it.</li>
+<li>Time-box investigation when an unknown is too large to estimate responsibly.</li>
+<li>Compare forecasts with outcomes to learn, not to criticize yourself.</li>
+</ul>
+</article>
+<p style="margin-top:48px"><a href="/blog/">&larr; Back to all posts</a></p>
+</div>
+</body>
+</html>
