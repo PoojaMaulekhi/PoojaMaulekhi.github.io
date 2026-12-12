@@ -1,5 +1,18 @@
 [
   {
+    "title": "Stop Guessing: A Junior Developer’s Guide to Estimating Work",
+    "summary": "You don’t need years of experience to give more useful estimates. Learn a practical way to break down a task, communicate uncertainty, and improve your forecasts over time.",
+    "date": "2026-12-12",
+    "tags": [
+      "career growth",
+      "estimation",
+      "junior developers",
+      "MERN stack"
+    ],
+    "url": "/blog/posts/2026-12-12-junior-developer-guide-to-estimating-work.html",
+    "image": ""
+  },
+  {
     "title": "The One-Page Design Note: A Junior Developer’s Shortcut to Better Decisions",
     "summary": "A short design note can help you think through a feature, ask for useful feedback, and grow your influence without pretending to have every answer. Here’s a practical way to write one before you start coding.",
     "date": "2026-12-11",
