@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Codebase Map: How to Get Comfortable in an Unfamiliar Repository | Pooja Maulekhi Blog</title>
+<meta name="description" content="You don't need to understand every file to contribute to a new codebase. Learn a repeatable way to trace one feature, ask sharper questions, and build confidence as you go.">
+<meta property="og:title" content="The Codebase Map: How to Get Comfortable in an Unfamiliar Repository">
+<meta property="og:description" content="You don't need to understand every file to contribute to a new codebase. Learn a repeatable way to trace one feature, ask sharper questions, and build confidence as you go.">
+
+<style>body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.75}a{color:#38bdf8}.wrap{max-width:780px;margin:0 auto;padding:32px 20px 80px}nav a{text-decoration:none;margin-right:18px;color:#94a3b8}nav a:hover{color:#38bdf8}h1{font-size:2.2rem;line-height:1.25;margin:28px 0 8px;color:#f8fafc}h2{margin-top:2.2rem;color:#f1f5f9}h3{color:#f1f5f9}.meta{color:#94a3b8;font-size:.95rem}.cover{width:100%;border-radius:14px;margin:24px 0}.tag{display:inline-block;background:#1e293b;color:#7dd3fc;border-radius:999px;padding:2px 12px;margin:4px 6px 0 0;font-size:.8rem}pre{background:#1e293b;padding:16px;border-radius:10px;overflow:auto}code{background:#1e293b;padding:2px 6px;border-radius:6px}blockquote{border-left:4px solid #38bdf8;margin:0;padding:4px 16px;color:#cbd5e1}</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/">Home</a><a href="/blog/">All posts</a></nav>
+<article>
+<h1>The Codebase Map: How to Get Comfortable in an Unfamiliar Repository</h1>
+<div class="meta">13 December 2026 &middot; Pooja Maulekhi</div>
+<div><span class="tag">career growth</span><span class="tag">learning</span><span class="tag">MERN</span><span class="tag">onboarding</span></div>
+
+<p>Opening an unfamiliar repository can feel like arriving in a city without street signs. There are folders everywhere, functions calling functions, and a setup guide that assumes you already know which questions to ask.</p>
+<p>The instinct is often to read everything. That rarely works: by the time you reach the tenth file, the first nine have blurred together. A better approach is to make a small map around a real task. You'll learn how the application behaves, find a sensible place to contribute, and give teammates an easier way to help you.</p>
+<p>Here's a repeatable process you can use when joining a team, contributing to an open-source project, or returning to a side project you haven't touched in months.</p>
+<h2>Start with a journey, not a folder</h2>
+<p>Pick one user action and follow it through the application. Good starting points are narrow and observable: creating a task, changing a profile name, or loading a list of saved articles.</p>
+<p>For example, imagine a MERN application where a user clicks “Add task.” Your first question isn't “How does the entire app work?” It's “What happens between that click and the new task appearing on screen?”</p>
+<p>Write down what you can observe before reading much code. Does a form open? Is there a loading indicator? What happens when a required field is empty? If you can run the project safely with local test data, try both a successful submission and an invalid one. If you can't run it yet, use tests, documentation, and code as clues, and mark your assumptions.</p>
+<p>This gives your exploration a boundary. You can always expand the map later, but you don't need to know how billing works to understand a task form.</p>
+<h2>Trace the path across the stack</h2>
+<p>Follow the feature from the interface toward the data layer. In a MERN project, a typical path might include a React component, a client-side request helper, an Express route, middleware, a controller, and a Mongoose model. Real projects vary, so treat this as a guide rather than a required architecture.</p>
+<p>Use your editor's search and “go to definition” features to follow names and imports. Browser developer tools can also show the request URL, method, response status, and payload when you're running the app locally. Avoid inspecting or copying real user data while you explore.</p>
+<p>For the task example, your notes might look like this:</p>
+<ul>
+<li><strong>UI:</strong> <code>TaskForm</code> collects a title and calls <code>createTask</code>.</li>
+<li><strong>Request:</strong> <code>createTask</code> sends a POST request to <code>/api/tasks</code>.</li>
+<li><strong>Server:</strong> The route runs authentication middleware before calling the task controller.</li>
+<li><strong>Data:</strong> The controller validates input and creates a document using the task model.</li>
+<li><strong>Return path:</strong> The response updates the displayed task list, or the UI shows an error.</li>
+</ul>
+<p>Those are example observations, not guarantees. Check the actual code: perhaps the list is refetched instead of updated directly, or validation lives in a separate service. Add file paths and function names as you find them. A handful of accurate links is more useful than a polished diagram built on guesses.</p>
+<h2>Separate what you know from what you think</h2>
+<p>Unfamiliar code invites confident-sounding assumptions. Protect yourself from them with three labels in your notes: <strong>confirmed</strong>, <strong>likely</strong>, and <strong>unknown</strong>.</p>
+<p>For instance, you might confirm that an Express route uses authentication middleware. You might think the middleware also checks whether the user owns a task, but until you inspect it, ownership is unknown. Authentication and authorization solve different problems: knowing who made a request doesn't automatically establish what they're allowed to access.</p>
+<p>Tests can help you check your understanding. Look for a test that creates a task, rejects invalid input, or prevents one user from accessing another user's data. If no such test exists, that is not proof the behavior is missing; it is a useful question to investigate.</p>
+<p>When you make a small experiment, keep it reversible. Use a local branch, local test data, and the project's normal test commands. Don't change shared environments or production records just to see what happens.</p>
+<h2>Ask questions that show your map</h2>
+<p>Asking for help is a professional skill, not a confession that you aren't ready. The trick is to make it easy for someone else to see where your understanding stops.</p>
+<p>Instead of “How does the task system work?”, try:</p>
+<blockquote><p>I'm tracing task creation for the form change. I found the POST route and the authentication middleware, and the controller appears to save through the task model. I'm unsure where ownership is checked when a task is later edited. Is that handled in the update query, or is there another layer I should read?</p></blockquote>
+<p>This question gives context, names the work already done, and identifies one specific gap. It also leaves room for your teammate to correct your assumptions. If the answer is complicated, ask for a pointer to one representative example rather than a full tour.</p>
+<p>Afterward, update your notes and thank the person. If your team maintains onboarding documentation, offer a small correction or addition where it belongs. Check that the information is appropriate to share and doesn't expose secrets or sensitive system details.</p>
+<h2>Turn your map into a safe first contribution</h2>
+<p>Once you can describe the path, choose a change small enough to verify. You might improve an empty-state message, add a test for an existing validation rule, or fix a documented setup step. Agree on the intended behavior with a teammate or issue maintainer before changing something ambiguous.</p>
+<p>For the task form, suppose users see a vague message when they submit an empty title. A manageable contribution could be to show a specific client-side message and add or update a test. Keep the server-side validation in place: client-side checks improve feedback, but they don't replace validation at the server boundary.</p>
+<p>Before opening a pull request, trace your change through the map again. Ask yourself:</p>
+<ol>
+<li>What behavior changed, and what stayed the same?</li>
+<li>Which relevant tests did I run, and what were the results?</li>
+<li>What could I not verify locally?</li>
+<li>Is there a screenshot or short reproduction step that would help a reviewer?</li>
+</ol>
+<p>In your pull request description, state the problem and the evidence. “The form now displays a message for an empty title; I ran the form test suite” is clearer than “Fixed validation.” If a test couldn't run, say so rather than implying it passed.</p>
+<h2>Make the habit fit your week</h2>
+<p>You don't need a full day of uninterrupted research. Try spending 25 minutes tracing one path, then five minutes recording what you found and choosing the next question. Stop when you can explain enough to take the next safe step; understanding every abstraction is not the entrance fee for contributing.</p>
+<p>Keep your map lightweight. A short note with entry points, relevant files, confirmed behavior, and open questions is enough. Revisit it when you encounter a related task, and correct it when the code or your understanding changes.</p>
+<p>Over time, you'll notice a career benefit beyond faster navigation: you'll get better at explaining systems, spotting uncertainty, and involving others early. Those skills matter whether you're on your first MERN project or learning a completely different stack.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Trace one user journey instead of trying to read the whole repository.</li>
+<li>Record confirmed behavior separately from assumptions and open questions.</li>
+<li>Ask focused questions that show what you've already investigated.</li>
+<li>Use your map to make a small, verifiable contribution—and update it as you learn.</li>
+</ul>
+</article>
+<p style="margin-top:48px"><a href="/blog/">&larr; Back to all posts</a></p>
+</div>
+</body>
+</html>
