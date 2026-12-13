@@ -1,5 +1,18 @@
 [
   {
+    "title": "The Codebase Map: How to Get Comfortable in an Unfamiliar Repository",
+    "summary": "You don't need to understand every file to contribute to a new codebase. Learn a repeatable way to trace one feature, ask sharper questions, and build confidence as you go.",
+    "date": "2026-12-13",
+    "tags": [
+      "career growth",
+      "learning",
+      "MERN",
+      "onboarding"
+    ],
+    "url": "/blog/posts/2026-12-13-codebase-map-navigate-unfamiliar-repository.html",
+    "image": ""
+  },
+  {
     "title": "Stop Guessing: A Junior Developer’s Guide to Estimating Work",
     "summary": "You don’t need years of experience to give more useful estimates. Learn a practical way to break down a task, communicate uncertainty, and improve your forecasts over time.",
     "date": "2026-12-12",
