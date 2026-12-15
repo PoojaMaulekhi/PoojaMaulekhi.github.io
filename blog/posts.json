@@ -1,5 +1,18 @@
 [
   {
+    "title": "You Shipped a Bug. Here’s How to Respond Like a Teammate.",
+    "summary": "Shipping a bug can shake your confidence, especially early in your career. Learn a calm, practical response that protects users and helps you grow.",
+    "date": "2026-12-15",
+    "tags": [
+      "career growth",
+      "incident response",
+      "junior developers",
+      "teamwork"
+    ],
+    "url": "/blog/posts/2026-12-15-how-to-respond-after-shipping-a-bug.html",
+    "image": ""
+  },
+  {
     "title": "How to Ask for Feedback That Actually Helps You Grow",
     "summary": "“Any feedback?” often gets you a polite shrug. Learn how to ask focused questions, make feedback easier to give, and turn what you hear into a practical growth habit.",
     "date": "2026-12-14",
