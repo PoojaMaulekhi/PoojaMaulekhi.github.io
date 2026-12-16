@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Developer’s Guide to Taking Time Off Without Leaving Work in Limbo | Pooja Maulekhi Blog</title>
+<meta name="description" content="A good handoff protects your teammates’ momentum and your own time away. Here’s a practical way to prepare one, even if you’re early in your career.">
+<meta property="og:title" content="The Developer’s Guide to Taking Time Off Without Leaving Work in Limbo">
+<meta property="og:description" content="A good handoff protects your teammates’ momentum and your own time away. Here’s a practical way to prepare one, even if you’re early in your career.">
+
+<style>body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.75}a{color:#38bdf8}.wrap{max-width:780px;margin:0 auto;padding:32px 20px 80px}nav a{text-decoration:none;margin-right:18px;color:#94a3b8}nav a:hover{color:#38bdf8}h1{font-size:2.2rem;line-height:1.25;margin:28px 0 8px;color:#f8fafc}h2{margin-top:2.2rem;color:#f1f5f9}h3{color:#f1f5f9}.meta{color:#94a3b8;font-size:.95rem}.cover{width:100%;border-radius:14px;margin:24px 0}.tag{display:inline-block;background:#1e293b;color:#7dd3fc;border-radius:999px;padding:2px 12px;margin:4px 6px 0 0;font-size:.8rem}pre{background:#1e293b;padding:16px;border-radius:10px;overflow:auto}code{background:#1e293b;padding:2px 6px;border-radius:6px}blockquote{border-left:4px solid #38bdf8;margin:0;padding:4px 16px;color:#cbd5e1}</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/">Home</a><a href="/blog/">All posts</a></nav>
+<article>
+<h1>The Developer’s Guide to Taking Time Off Without Leaving Work in Limbo</h1>
+<div class="meta">16 December 2026 &middot; Pooja Maulekhi</div>
+<div><span class="tag">career growth</span><span class="tag">teamwork</span><span class="tag">work-life balance</span><span class="tag">developer habits</span></div>
+
+<p>You’ve booked a few days off, but one thought keeps interrupting the excitement: <em>What if someone needs me?</em></p>
+<p>Maybe you’re halfway through a feature, watching a production issue, or holding the only bit of context about a tricky MongoDB query. The answer isn’t to stay available throughout your break. It’s to make the important context accessible before you leave.</p>
+<p>A thoughtful handoff is a technical skill and a teamwork skill. It helps colleagues make decisions without guessing, and it gives you a better chance of actually resting. You don’t need to be a team lead to do it well.</p>
+<h2>Start with a coverage conversation</h2>
+<p>Several working days before your time off, tell your manager or team lead what needs attention and ask who can cover it. Don’t assume that mentioning a name in a document makes someone responsible. A handoff works when the other person knows what they’re accepting and has the capacity to do it.</p>
+<p>Try a message like this:</p>
+<blockquote><p>I’ll be away next Thursday and Friday. The account export feature is in review, and there’s one production alert I’ve been investigating. Could we decide who should be the contact for each while I’m out?</p></blockquote>
+<p>This is also a good moment to clarify what can wait. Not every unfinished task needs a substitute owner. A backlog item with no immediate deadline may only need a status update, while an upcoming deployment may need an explicit decision-maker.</p>
+<p>If you’re unsure about the team’s expectations for emergencies or on-call coverage, ask before you leave. Follow the agreed policy rather than quietly promising to check messages.</p>
+<h2>Sort your work into three buckets</h2>
+<p>Look at your assigned tickets, open pull requests, scheduled releases, support threads, and recurring responsibilities. For each item, choose the most honest status:</p>
+<ul>
+<li><strong>Needs action:</strong> Someone must do something before or during your absence.</li>
+<li><strong>Needs awareness:</strong> No action is planned, but someone might receive a question or alert.</li>
+<li><strong>Can wait:</strong> Work is paused until you return, with no expected impact.</li>
+</ul>
+<p>Be specific about timing. “The release needs attention” is less useful than “The team plans to deploy on Friday; Maya has agreed to make the go/no-go decision.” If no one has agreed yet, say that instead and resolve it in the coverage conversation.</p>
+<p>For junior developers, this exercise can be surprisingly reassuring. You may discover that the work feels urgent because it’s in your head, not because it has to be finished this week.</p>
+<h2>Write a handoff someone can scan</h2>
+<p>Use a shared location your team already checks: a project ticket, a shared document, or a team channel. Link to existing sources rather than copying a pile of details that can quickly become stale.</p>
+<p>For each item that needs action or awareness, include:</p>
+<ol>
+<li><strong>What it is:</strong> A plain-language description and a link to the ticket or pull request.</li>
+<li><strong>Current state:</strong> What’s done, what’s blocked, and what is still uncertain.</li>
+<li><strong>Next action:</strong> The specific step someone should take, if any.</li>
+<li><strong>Contact:</strong> The person who agreed to cover it, or the team responsible.</li>
+<li><strong>Useful context:</strong> Links to logs, dashboards, relevant decisions, or an approved runbook.</li>
+</ol>
+<p>Here’s a fictional example for a MERN team:</p>
+<blockquote><p><strong>Account export:</strong> API and React download button are implemented; pull request #214 is awaiting review. The export has been tested locally with small and large sample datasets, but it has not been deployed. Alex has agreed to handle review comments while I’m away. If review reveals a data-exposure concern, pause the release and involve the backend lead. Ticket: EXPORT-42.</p></blockquote>
+<p>That note tells a teammate what exists, what has not happened, and where to go next. It does not claim the feature is production-ready simply because it works locally.</p>
+<h3>Make operational notes safe and verifiable</h3>
+<p>If you’re handing over a service or scheduled job, link to the team’s existing operational instructions. Include the relevant dashboard and explain what an alert means if you know. If you don’t know, say so and identify the team that can investigate.</p>
+<p>Don’t invent a rollback command or ask someone to run a script you haven’t verified. Point to the approved procedure and name the person or team authorized to make the call. Never put passwords, API keys, session tokens, or customer data in the handoff; use your organization’s approved access and secret-management processes.</p>
+<h2>Walk through the tricky parts</h2>
+<p>A document is useful, but a short conversation can reveal gaps faster. If an item genuinely needs coverage, offer a ten- or fifteen-minute walkthrough with the person who agreed to take it.</p>
+<p>Show them where the work lives, explain the next likely decision, and let them ask questions. Then ask: <em>“If this alert fires while I’m away, is there anything you’d need that isn’t here?”</em></p>
+<p>Update the handoff with what you learn. If they cannot access a dashboard or repository, request access through the normal process before your last day. Avoid sharing your own credentials as a shortcut.</p>
+<p>You don’t need to transfer every detail you’ve ever learned. Aim for enough context that someone can take the next safe step or find the right person.</p>
+<h2>Close the loop, then take the break</h2>
+<p>On your last working day, post one concise message with your dates, a link to the handoff, and the agreed contacts. Update the relevant tickets so people who never see your message can still find the status. Set your calendar and out-of-office response according to your team’s norms.</p>
+<p>Then stop adding yourself as the fallback for routine questions. If your organization has an emergency contact procedure, follow it; otherwise, let the agreed coverage do its job. Being unreachable during approved time off is not a failure of ownership. Preparing others to act is part of ownership.</p>
+<p>When you return, spend a few minutes reviewing ticket updates and asking your cover person what happened. Thank them, take back the items you own, and note one improvement for next time. Maybe a dashboard link was hard to find, or a deployment decision needed a clearer owner. Small adjustments make the next handoff easier for everyone.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Agree on coverage before assigning someone in a document.</li>
+<li>Separate work that needs action from work that can safely wait.</li>
+<li>Share current status, next steps, decision-makers, and links—without secrets.</li>
+<li>Use a short walkthrough to uncover access and context gaps.</li>
+<li>Honor the coverage plan so your time off can be time off.</li>
+</ul>
+</article>
+<p style="margin-top:48px"><a href="/blog/">&larr; Back to all posts</a></p>
+</div>
+</body>
+</html>
