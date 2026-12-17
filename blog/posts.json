@@ -1,5 +1,18 @@
 [
   {
+    "title": "From Console Logs to Confidence: A Junior Developer’s Guide to Observability",
+    "summary": "Learn how to make a feature easier to understand after it ships—and turn that habit into a valuable career skill. Start with a small MERN example, a few useful signals, and a practical seven-day plan.",
+    "date": "2026-12-17",
+    "tags": [
+      "observability",
+      "career growth",
+      "MERN",
+      "junior developers"
+    ],
+    "url": "/blog/posts/2026-12-17-junior-developer-guide-to-observability.html",
+    "image": ""
+  },
+  {
     "title": "The Developer’s Guide to Taking Time Off Without Leaving Work in Limbo",
     "summary": "A good handoff protects your teammates’ momentum and your own time away. Here’s a practical way to prepare one, even if you’re early in your career.",
     "date": "2026-12-16",
