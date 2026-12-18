@@ -1,5 +1,18 @@
 [
   {
+    "title": "Build One Accessible Feature: A Career Skill You Can Practice This Week",
+    "summary": "Accessibility is a practical way to make your applications more useful while growing your judgment as a developer. Start with one feature, a keyboard, and a repeatable testing habit.",
+    "date": "2026-12-18",
+    "tags": [
+      "accessibility",
+      "career growth",
+      "React",
+      "frontend"
+    ],
+    "url": "/blog/posts/2026-12-18-build-one-accessible-feature-career-skill.html",
+    "image": ""
+  },
+  {
     "title": "From Console Logs to Confidence: A Junior Developer’s Guide to Observability",
     "summary": "Learn how to make a feature easier to understand after it ships—and turn that habit into a valuable career skill. Start with a small MERN example, a few useful signals, and a practical seven-day plan.",
     "date": "2026-12-17",
