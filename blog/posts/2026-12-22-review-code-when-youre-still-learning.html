@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Review Code When You’re Still Learning the Codebase | Pooja Maulekhi Blog</title>
+<meta name="description" content="You don’t need to be the most experienced developer on the team to make a useful code review. Learn a practical process for spotting risks, asking better questions, and building confidence without pretending to know everything.">
+<meta property="og:title" content="How to Review Code When You’re Still Learning the Codebase">
+<meta property="og:description" content="You don’t need to be the most experienced developer on the team to make a useful code review. Learn a practical process for spotting risks, asking better questions, and building confidence without pretending to know everything.">
+
+<style>body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.75}a{color:#38bdf8}.wrap{max-width:780px;margin:0 auto;padding:32px 20px 80px}nav a{text-decoration:none;margin-right:18px;color:#94a3b8}nav a:hover{color:#38bdf8}h1{font-size:2.2rem;line-height:1.25;margin:28px 0 8px;color:#f8fafc}h2{margin-top:2.2rem;color:#f1f5f9}h3{color:#f1f5f9}.meta{color:#94a3b8;font-size:.95rem}.cover{width:100%;border-radius:14px;margin:24px 0}.tag{display:inline-block;background:#1e293b;color:#7dd3fc;border-radius:999px;padding:2px 12px;margin:4px 6px 0 0;font-size:.8rem}pre{background:#1e293b;padding:16px;border-radius:10px;overflow:auto}code{background:#1e293b;padding:2px 6px;border-radius:6px}blockquote{border-left:4px solid #38bdf8;margin:0;padding:4px 16px;color:#cbd5e1}</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/">Home</a><a href="/blog/">All posts</a></nav>
+<article>
+<h1>How to Review Code When You’re Still Learning the Codebase</h1>
+<div class="meta">22 December 2026 &middot; Pooja Maulekhi</div>
+<div><span class="tag">code review</span><span class="tag">career growth</span><span class="tag">teamwork</span><span class="tag">junior developers</span></div>
+
+<p>Your teammate asks you to review a pull request. You open it, scroll through a few files, and recognize some of the code. Other parts are unfamiliar. You wonder whether you should approve it, wait for someone more experienced, or leave a comment just to prove you looked.</p>
+<p>If you’re early in your career, this moment can feel like a test. It’s more useful to think of it as a collaboration: your job is not to catch every possible problem. It’s to help the team understand whether a change does what it promises and where it might need another look.</p>
+<p>Here’s a repeatable approach you can use on your next review, including when the pull request touches a MERN stack feature.</p>
+<h2>Start with the user, not the diff</h2>
+<p>Before reading individual lines, find out what the change is supposed to accomplish. Read the pull request description and any linked issue. If there is a screenshot, acceptance criteria, or a short demo, start there.</p>
+<p>Imagine the pull request says: “Add a status filter to the task list.” Translate that into a few observable expectations:</p>
+<ul>
+<li>A user can select a status such as open or completed.</li>
+<li>The displayed tasks match the selected status.</li>
+<li>The interface handles loading, empty results, and errors sensibly.</li>
+<li>Existing access controls still apply to the returned tasks.</li>
+</ul>
+<p>These aren’t necessarily the complete requirements. They are a starting point for a conversation. If the issue doesn’t say whether the filter should persist after a refresh, don’t invent a rule. Ask whether persistence is expected.</p>
+<p>Starting with behavior gives you a way to contribute even if you don’t yet understand every implementation detail.</p>
+<h2>Review in three passes</h2>
+<p>Trying to understand requirements, architecture, edge cases, and formatting all at once is exhausting. Separate them into passes so each read has a purpose.</p>
+<h3>1. Follow the path through the feature</h3>
+<p>For the task filter, trace what happens when a user selects “completed.” In a MERN application, that might mean following a React component’s state into a request, through an Express route, and into a MongoDB query. The exact path depends on the app.</p>
+<p>You don’t need to memorize the repository. Write down a short path for yourself: “Dropdown changes state → request includes status → server builds query → results render.” If you lose the thread, that’s useful information. Ask the author to point you to the connection you’re missing.</p>
+<h3>2. Look for behavior at the boundaries</h3>
+<p>Once you understand the happy path, consider what happens around it. What if no tasks match? What if the request fails? What if a user changes the filter twice before the first response returns? Could an older response overwrite the newer selection?</p>
+<p>Also check that the server continues to enforce the application’s access rules. A filter in the React interface is not a substitute for authorization on the server. If you can’t tell how access is enforced, ask rather than assuming it is missing.</p>
+<h3>3. Check maintainability and tests</h3>
+<p>Finally, look for names that make the change understandable, duplicated logic that might drift, and tests that cover important behavior. Avoid turning preferences into blockers. A naming change may be helpful; a request to rewrite a working component in your favorite style usually needs a stronger reason.</p>
+<p>Review the tests as evidence, not as a score. A test that checks whether a button exists is useful, but it may not demonstrate that selecting a status returns the right tasks.</p>
+<h2>Try the change when you can</h2>
+<p>Reading code is valuable, but using the feature can reveal mismatches that are hard to see in a diff. Follow your team’s instructions for checking out the branch and running the application. Use local or approved test data, not production data.</p>
+<p>For the filter example, try a small, deliberate sequence:</p>
+<ol>
+<li>Load a list containing tasks with different statuses.</li>
+<li>Select each available status and check the results.</li>
+<li>Try a status with no matching tasks.</li>
+<li>If practical, simulate a failed request and check the message shown to the user.</li>
+<li>Change selections quickly and see whether the final results match the final selection.</li>
+</ol>
+<p>Record what you tried and what happened. If you couldn’t run the branch because setup failed, say so. A review based only on reading the code can still help, as long as the author knows its scope.</p>
+<h2>Write comments that move the work forward</h2>
+<p>A helpful review comment gives the author enough context to act without making them defend themselves. Describe the observation, explain the possible impact, and ask a specific question or suggest an option.</p>
+<p>Compare these two comments:</p>
+<blockquote><p>“This is wrong. Fix the filter.”</p></blockquote>
+<blockquote><p>“When I switch from Open to Completed quickly, could the Open request finish last and replace the Completed results? Would it make sense to ignore stale responses or cancel the earlier request?”</p></blockquote>
+<p>The second comment is easier to investigate. It identifies a possible failure, names the conditions, and leaves room for the author to explain an existing safeguard. If you reproduced the issue, include the steps and observed result. If it’s only a concern from reading the code, make that clear.</p>
+<p>You can also label the kind of response you’re looking for. A team might use “question,” “suggestion,” or “blocking issue.” Follow your team’s conventions if they have them; otherwise, plain language works:</p>
+<ul>
+<li><strong>Question:</strong> “Where is the user’s access to these tasks checked?”</li>
+<li><strong>Suggestion:</strong> “Could we extract this label so the empty state and dropdown use the same wording?”</li>
+<li><strong>Potential blocker:</strong> “I can reproduce tasks from the previous filter appearing after switching. Can we resolve this before merging?”</li>
+</ul>
+<h2>Be honest about what you reviewed</h2>
+<p>Approving a pull request is a team signal, not a promise that the code is perfect. Before approving, consider whether you understand the change well enough to use that signal under your team’s expectations.</p>
+<p>If a database migration or security-sensitive route is outside your experience, say so and ask for an appropriate reviewer. You can still share what you did review: “I tested the filter states and read the React changes. I’d appreciate a second review of the database query.”</p>
+<p>Conversely, don’t wait until you feel like an expert to participate. A clear question about a confusing state or a reproducible user-facing bug can be valuable regardless of your job title.</p>
+<h2>Turn each review into a small learning loop</h2>
+<p>After the author responds, revisit the conversation. If you missed a safeguard, find it in the code. If your comment led to a test, read the test. If the team decided an edge case was out of scope, notice how they made that tradeoff.</p>
+<p>Keep this lightweight. One sentence in your notes is enough: “Today I learned that this app checks task ownership in middleware before the route handler.” Over time, these observations make the next review less intimidating and help you understand how your team builds software.</p>
+<p>Your first goal is not to sound senior. It’s to be curious, specific, and dependable. Those habits make reviews better for everyone—and they grow with you.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Begin with the intended user behavior, then trace the change through the code.</li>
+<li>Check important edge cases and tests, and try the feature when practical.</li>
+<li>Make review comments specific, respectful, and clear about uncertainty.</li>
+<li>State the limits of your review and ask for another perspective when needed.</li>
+</ul>
+</article>
+<p style="margin-top:48px"><a href="/blog/">&larr; Back to all posts</a></p>
+</div>
+</body>
+</html>
