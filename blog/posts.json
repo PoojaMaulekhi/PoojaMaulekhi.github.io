@@ -1,5 +1,18 @@
 [
   {
+    "title": "Ask for Help Without Giving Away the Learning",
+    "summary": "Getting unstuck is a skill, not an admission of failure. Learn how to prepare a focused question, work through it with a teammate, and carry the lesson into your next task.",
+    "date": "2026-12-23",
+    "tags": [
+      "career growth",
+      "teamwork",
+      "learning",
+      "junior developers"
+    ],
+    "url": "/blog/posts/2026-12-23-ask-for-help-without-giving-away-the-learning.html",
+    "image": ""
+  },
+  {
     "title": "How to Review Code When You’re Still Learning the Codebase",
     "summary": "You don’t need to be the most experienced developer on the team to make a useful code review. Learn a practical process for spotting risks, asking better questions, and building confidence without pretending to know everything.",
     "date": "2026-12-22",
